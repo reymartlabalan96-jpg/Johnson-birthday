@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnson — Level 15</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#020202;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+.hero{min-height:100vh;padding:15px;background:radial-gradient(circle,#241b08,#020202 65%);text-align:center}
+.nav{max-width:1200px;margin:auto;padding:13px 16px;border:1px solid #9a7000;background:#080808;display:flex;justify-content:space-between;gap:10px}
+.logo{color:#ffd21a;font-weight:900;letter-spacing:2px}
+.badge{color:#aaa;font-size:12px}
+.poster{max-width:1200px;margin:15px auto;position:relative;border:2px solid #a27600;box-shadow:0 0 35px #ffb30055}
+.poster img{width:100%;display:block}
+.overlay{position:absolute;left:0;right:0;bottom:0;padding:28px 18px;background:linear-gradient(transparent,#000d 55%,#000);text-align:left}
+.overlay h1{font-size:clamp(30px,6vw,72px);color:#ffd21a;text-shadow:0 0 18px #ff9d00;letter-spacing:3px}
+.overlay p{margin-top:8px;font-weight:bold;letter-spacing:2px}
+.countdown{max-width:850px;margin:18px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.time{padding:18px 8px;border:1px solid #8c6500;background:#080808}
+.time span{display:block;font-size:clamp(25px,5vw,45px);font-weight:900;color:#ffd21a}
+.time small{color:#777;letter-spacing:1px}
+.button{margin-top:18px;padding:15px 28px;border:1px solid #ffd21a;background:#ffd21a;color:#050505;font-weight:900;font-size:15px;cursor:pointer;border-radius:4px;box-shadow:0 0 20px #ffd21a66}
+.button:active{transform:scale(.96)}
+.message{display:none;max-width:800px;margin:18px auto;padding:28px;border:1px solid #9a7000;background:#080808;line-height:1.7}
+.message h2{color:#ffd21a;margin-bottom:12px}
+.info{max-width:1000px;margin:18px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{padding:20px;border:1px solid #5d4700;background:#070707}
+.card h3{color:#ffd21a;margin-bottom:7px}
+#canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+footer{padding:25px;color:#666;letter-spacing:2px}
+@media(max-width:650px){.countdown{grid-template-columns:repeat(2,1fr)}.info{grid-template-columns:1fr}.overlay{position:relative;padding:18px}.nav{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<section class="hero">
+<div class="nav">
+<div class="logo">♛ PLAYER 01</div>
+<div class="badge">BIRTHDAY EVENT • AUGUST 18</div>
+</div>
+
+<div class="poster">
+<img src="johnson.jpg" alt="Johnson Aguilar birthday poster">
+<div class="overlay">
+<h1>LEVEL 15 UNLOCKED</h1>
+<p>JOHNSON AGUILAR • AUGUST 18</p>
+</div>
+</div>
+
+<h2 style="color:#ffd21a;margin-top:20px">⏳ BIRTHDAY COUNTDOWN</h2>
+<div class="countdown">
+<div class="time"><span id="days">00</span><small>DAYS</small></div>
+<div class="time"><span id="hours">00</span><small>HOURS</small></div>
+<div class="time"><span id="minutes">00</span><small>MINUTES</small></div>
+<div class="time"><span id="seconds">00</span><small>SECONDS</small></div>
+</div>
+
+<div class="info">
+<div class="card"><h3>🎂 AGE</h3><p>15 YEARS OLD</p></div>
+<div class="card"><h3>🎮 LEVEL</h3><p>15 — UNLOCKED</p></div>
+<div class="card"><h3>🔥 MISSION</h3><p>ENJOY YOUR DAY!</p></div>
+</div>
+
+<button class="button" onclick="openSurprise()">🎁 OPEN SURPRISE</button>
+
+<div class="message" id="message">
+<h2>🎉 HAPPY 15TH BIRTHDAY, JOHNSON! 🎉</h2>
+<p>Welcome to Level 15!</p>
+<p>May this new chapter bring you happiness, success, great memories, and countless victories.</p>
+<p>Keep grinding, keep improving, and enjoy your special day! 🎮🔥</p>
+<p style="margin-top:15px">— From your friend ❤️</p>
+</div>
+</section>
+
+<footer>BE THE MAIN CHARACTER OF YOUR STORY. 🎮</footer>
+
+<script>
+function nextBirthday(){
+ const now=new Date();
+ let year=now.getFullYear();
+ let b=new Date(year,7,18,0,0,0);
+ if(now>b) b=new Date(year+1,7,18,0,0,0);
+ return b;
+}
+
+function updateCountdown(){
+ const now=new Date();
+ const b=nextBirthday();
+ const d=Math.max(0,b-now);
+ document.getElementById("days").textContent=String(Math.floor(d/86400000)).padStart(2,"0");
+ document.getElementById("hours").textContent=String(Math.floor(d/3600000)%24).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(Math.floor(d/60000)%60).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(Math.floor(d/1000)%60).padStart(2,"0");
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function openSurprise(){
+ document.getElementById("message").style.display="block";
+ fireworks();
+ document.querySelector(".button").textContent="🎉 SURPRISE UNLOCKED!";
+}
+
+function fireworks(){
+ const canvas=document.getElementById("canvas");
+ const ctx=canvas.getContext("2d");
+ canvas.width=innerWidth; canvas.height=innerHeight;
+ const particles=[];
+ for(let i=0;i<140;i++){
+   const a=Math.random()*Math.PI*2;
+   const speed=2+Math.random()*7;
+   particles.push({
+     x:innerWidth/2,y:innerHeight*.35,
+     vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+     life:70+Math.random()*40
+   });
+ }
+ function draw(){
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+   particles.forEach(p=>{
+     p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.life--;
+     ctx.globalAlpha=Math.max(0,p.life/100);
+     ctx.fillStyle="#ffd21a";
+     ctx.fillRect(p.x,p.y,4,4);
+   });
+   if(particles.some(p=>p.life>0)) requestAnimationFrame(draw);
+   else ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+ draw();
+}
+</script>
+</body>
+</html>
